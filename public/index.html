@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SpendWise — Personal Expense Tracker</title>
+<meta name="description" content="Track income and expenses, see monthly summaries, category breakdowns and budget progress.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">₹</span> SpendWise</div>
+  <div id="userBar" class="userbar hidden">
+    <span id="userName"></span>
+    <button id="logoutBtn" class="btn ghost small" type="button">Log out</button>
+  </div>
+</header>
+
+<main>
+  <!-- Auth view -->
+  <section id="authView" class="auth card">
+    <h1>Know where your money goes.</h1>
+    <p class="muted">Track income and expenses, watch your monthly budget, and stop wondering where the pocket money went.</p>
+    <div class="tabs" role="tablist">
+      <button id="tabLogin" class="tab active" type="button">Log in</button>
+      <button id="tabRegister" class="tab" type="button">Register</button>
+    </div>
+    <form id="authForm" novalidate>
+      <label id="nameField" class="field hidden">Name
+        <input id="authName" type="text" autocomplete="name" placeholder="Your name">
+      </label>
+      <label class="field">Email
+        <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+      </label>
+      <label class="field">Password
+        <input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters" required>
+      </label>
+      <p id="authError" class="error hidden"></p>
+      <button id="authSubmit" class="btn primary block" type="submit">Log in</button>
+    </form>
+    <button id="demoBtn" class="btn block" type="button">Try the demo account</button>
+    <p class="muted small">Demo: demo@spendwise.app / demo1234</p>
+  </section>
+
+  <!-- App view -->
+  <section id="appView" class="hidden">
+    <div class="monthbar">
+      <button id="prevMonth" class="btn ghost small" type="button" aria-label="Previous month">‹</button>
+      <input id="monthInput" type="month" aria-label="Month">
+      <button id="nextMonth" class="btn ghost small" type="button" aria-label="Next month">›</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat card"><span class="stat-label">Balance</span><strong id="statBalance">₹0</strong></div>
+      <div class="stat card income"><span class="stat-label">Income</span><strong id="statIncome">₹0</strong></div>
+      <div class="stat card expense"><span class="stat-label">Expenses</span><strong id="statExpense">₹0</strong></div>
+    </div>
+
+    <div class="card budget">
+      <div class="budget-head">
+        <h2>Monthly budget</h2>
+        <button id="editBudgetBtn" class="btn ghost small" type="button">Set budget</button>
+      </div>
+      <div id="budgetBody">
+        <div class="progress"><div id="budgetBar" class="progress-fill"></div></div>
+        <p id="budgetText" class="muted small"></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Where it went</h2>
+      <div id="categoryList"><p class="muted small">No expenses this month yet.</p></div>
+    </div>
+
+    <div class="toolbar card">
+      <input id="searchInput" type="search" placeholder="Search notes or categories…" aria-label="Search">
+      <select id="typeFilter" aria-label="Type filter">
+        <option value="">All types</option>
+        <option value="income">Income</option>
+        <option value="expense">Expenses</option>
+      </select>
+      <select id="categoryFilter" aria-label="Category filter">
+        <option value="">All categories</option>
+      </select>
+    </div>
+
+    <div id="txList" class="tx-list"></div>
+    <p id="emptyState" class="muted center hidden">No transactions match. Add your first one below.</p>
+  </section>
+</main>
+
+<button id="addBtn" class="fab hidden" type="button" aria-label="Add transaction">+</button>
+
+<dialog id="txDialog">
+  <form id="txForm" method="dialog" novalidate>
+    <h2 id="txDialogTitle">Add transaction</h2>
+    <div class="segmented">
+      <button id="typeExpense" class="seg active" type="button">Expense</button>
+      <button id="typeIncome" class="seg" type="button">Income</button>
+    </div>
+    <label class="field">Amount (₹)
+      <input id="txAmount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="250" required>
+    </label>
+    <label class="field">Category
+      <input id="txCategory" type="text" list="categoryOptions" placeholder="Food">
+      <datalist id="categoryOptions"></datalist>
+    </label>
+    <label class="field">Note
+      <input id="txNote" type="text" placeholder="What was it for?">
+    </label>
+    <label class="field">Date
+      <input id="txDate" type="date" required>
+    </label>
+    <p id="txError" class="error hidden"></p>
+    <div class="dialog-actions">
+      <button id="txDelete" class="btn danger hidden" type="button">Delete</button>
+      <span class="spacer"></span>
+      <button id="txCancel" class="btn ghost" type="button">Cancel</button>
+      <button id="txSave" class="btn primary" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="budgetDialog">
+  <form id="budgetForm" method="dialog" novalidate>
+    <h2>Set monthly budget</h2>
+    <label class="field">Budget for <span id="budgetMonthLabel"></span> (₹)
+      <input id="budgetAmount" type="number" inputmode="decimal" min="0" step="1" placeholder="12000" required>
+    </label>
+    <p id="budgetError" class="error hidden"></p>
+    <div class="dialog-actions">
+      <span class="spacer"></span>
+      <button id="budgetCancel" class="btn ghost" type="button">Cancel</button>
+      <button class="btn primary" type="submit">Save budget</button>
+    </div>
+  </form>
+</dialog>
+
+<footer class="muted small center">SpendWise · Naan Mudhalvan project · Express + JWT + SQLite</footer>
+<script src="/app.js"></script>
+</body>
+</html>

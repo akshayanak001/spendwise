@@ -1,0 +1,23 @@
+# One-click Render deploy: Render Dashboard -> New -> Blueprint -> pick this repo.
+# Free tier note: the service sleeps after ~15 minutes idle and the SQLite
+# database resets on restart (the demo account + sample transactions are
+# re-seeded automatically). For permanent data, attach a Render persistent
+# disk or switch to MongoDB Atlas (see README).
+services:
+  - type: web
+    name: spendwise
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /tmp/spendwise.db
+      - key: SEED_DEMO
+        value: "1"

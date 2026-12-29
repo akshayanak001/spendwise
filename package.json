@@ -1,0 +1,18 @@
+{
+  "name": "spendwise",
+  "version": "2.0.0",
+  "description": "SpendWise — a personal expense tracker with JWT auth, per-user transaction CRUD, monthly summaries and budgets.",
+  "main": "server.js",
+  "license": "MIT",
+  "engines": { "node": ">=22.5.0" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "2.4.3",
+    "express": "4.21.2",
+    "jsonwebtoken": "9.0.2"
+  }
+}
