@@ -5,7 +5,7 @@ see a monthly summary with a category breakdown, and watch your spending
 against a monthly budget. Built as a Naan Mudhalvan scheme team project and
 reworked into a complete, deployable web app.
 
-**Live demo:** _paste your Render URL here after deploying_
+**Live demo:** https://spendwise-lsg2.onrender.com
 **Demo login:** `demo@spendwise.app` / `demo1234` (seeded with sample transactions)
 
 ## Features
