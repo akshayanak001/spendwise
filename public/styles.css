@@ -128,7 +128,10 @@ footer{padding:8px 24px 34px}
   .top-search{width:auto;flex:1}#userName{display:none}
   .topbar .spacer{display:none}
   #addBtn{position:fixed;right:18px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:9;padding:15px 22px;box-shadow:0 14px 34px rgba(249,115,22,.45)}
-  body{padding-bottom:76px}
+  /* extra clearance so chart axis labels can scroll clear of the floating button */
+  .chart-card{padding-bottom:104px}
+  main{padding-bottom:120px}
+  body{padding-bottom:96px}
 }
 @media(max-width:560px){
   /* Balance full-width, expenses/income side by side: same info, far less scroll */
