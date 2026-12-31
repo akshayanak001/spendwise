@@ -184,8 +184,8 @@ function renderChart(transactions, month) {
     <path d="${line} L${W - pad},${H - 24} L${pad},${H - 24} Z" fill="url(#chartFill)"/>
     <path d="${line}" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
     ${pts.filter((_, i) => perDay[i] === max).slice(0, 1).map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#0b0b0c" stroke="#fbbf24" stroke-width="2.5"/>`).join('')}
-    <text x="${pad}" y="${H - 6}" fill="#a1a1aa" font-size="14">1 ${new Date(month + '-02').toLocaleDateString('en-IN', { month: 'short' })}</text>
-    <text x="${W - pad}" y="${H - 6}" fill="#a1a1aa" font-size="14" text-anchor="end">${days} ${new Date(month + '-02').toLocaleDateString('en-IN', { month: 'short' })} · peak ${inr(max)}/day</text>
+    <text x="${pad}" y="${H - 6}" fill="#a1a1aa" font-size="17">1 ${new Date(month + '-02').toLocaleDateString('en-IN', { month: 'short' })}</text>
+    <text x="${W - pad}" y="${H - 6}" fill="#a1a1aa" font-size="17" text-anchor="end">${days} ${new Date(month + '-02').toLocaleDateString('en-IN', { month: 'short' })} · peak ${inr(max)}/day</text>
   </svg>`;
 }
 function renderCategories(categories) {
