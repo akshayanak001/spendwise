@@ -33,4 +33,12 @@ function createApp(options = {}) {
   return app;
 }
 
-module.exports = { createApp };
+// Vercel's Express preset requires the default export to be the app/server
+// itself. Serverless filesystems are read-only except /tmp, so the demo DB
+// lives there (re-seeded on cold start). Local/Render/tests keep { createApp }.
+if (process.env.VERCEL) {
+  module.exports = createApp({ dbPath: process.env.DB_PATH || '/tmp/spendwise.db' });
+  module.exports.createApp = createApp;
+} else {
+  module.exports = { createApp };
+}
