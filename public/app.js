@@ -31,6 +31,7 @@ async function api(path, options = {}) {
 }
 
 function showApp(user) {
+  document.body.classList.add('authed');
   $('authView').classList.add('hidden');
   $('appView').classList.remove('hidden');
   $('userBar').classList.remove('hidden');
@@ -44,6 +45,7 @@ function showApp(user) {
   refresh();
 }
 function showAuth() {
+  document.body.classList.remove('authed');
   $('authView').classList.remove('hidden');
   $('appView').classList.add('hidden');
   $('userBar').classList.add('hidden');
@@ -128,7 +130,8 @@ function renderSummary(s) {
       (s.budget.remaining >= 0 ? `${inr(s.budget.remaining)} left` : `${inr(-s.budget.remaining)} over budget!`);
   } else {
     bar.style.width = '0%';
-    $('budgetPct').textContent = `${s.budget.percent_used}% used`;
+    bar.className = 'progress-fill';
+    $('budgetPct').textContent = 'No budget set';
     $('budgetText').textContent = 'No budget set for this month. Tap "Set budget" to add one.';
   }
   const max = Math.max(1, ...s.by_category.map((c) => c.total));
@@ -158,7 +161,7 @@ function renderDonut(byCategory, total) {
     return `${DONUT_COLORS[i % DONUT_COLORS.length]} ${start}% ${acc}%`;
   });
   $('donut').style.background = `conic-gradient(${stops.join(',')})`;
-  $('donutLegend').innerHTML = byCategory.slice(0, 6).map((c, i) => `
+  $('donutLegend').innerHTML = byCategory.map((c, i) => `
     <div class="legend-row"><span class="legend-dot" style="background:${DONUT_COLORS[i % DONUT_COLORS.length]}"></span>
     ${escapeHtml(c.category)}<b>${Math.round((c.total / total) * 100)}%</b></div>`).join('');
 }
@@ -181,8 +184,8 @@ function renderChart(transactions, month) {
     <path d="${line} L${W - pad},${H - 24} L${pad},${H - 24} Z" fill="url(#chartFill)"/>
     <path d="${line}" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
     ${pts.filter((_, i) => perDay[i] === max).slice(0, 1).map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#0b0b0c" stroke="#fbbf24" stroke-width="2.5"/>`).join('')}
-    <text x="${pad}" y="${H - 6}" fill="#71717a" font-size="11">1 ${month}</text>
-    <text x="${W - pad}" y="${H - 6}" fill="#71717a" font-size="11" text-anchor="end">${days} ${month} · peak ${inr(max)}/day</text>
+    <text x="${pad}" y="${H - 6}" fill="#a1a1aa" font-size="14">1 ${new Date(month + '-02').toLocaleDateString('en-IN', { month: 'short' })}</text>
+    <text x="${W - pad}" y="${H - 6}" fill="#a1a1aa" font-size="14" text-anchor="end">${days} ${new Date(month + '-02').toLocaleDateString('en-IN', { month: 'short' })} · peak ${inr(max)}/day</text>
   </svg>`;
 }
 function renderCategories(categories) {
@@ -307,6 +310,14 @@ $('budgetForm').onsubmit = async (e) => {
     $('budgetError').classList.remove('hidden');
   }
 };
+
+// ---- Sidebar: highlight the section the user tapped ----
+for (const item of document.querySelectorAll('.nav-item')) {
+  item.addEventListener('click', () => {
+    for (const other of document.querySelectorAll('.nav-item')) other.classList.remove('active');
+    item.classList.add('active');
+  });
+}
 
 // ---- Boot: restore session if the cookie is still valid ----
 api('/api/auth/me').then(({ user }) => showApp(user)).catch(showAuth);
